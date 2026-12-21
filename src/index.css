@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Palette: warm pale pink paper, near-black ink, cyber pink accent */
+    --background: 336 56% 98%;
+    --foreground: 0 0% 9.8%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 9.8%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 9.8%;
+    --primary: 334 81% 76%;
+    --primary-foreground: 0 0% 9.8%;
+    --secondary: 336 30% 95%;
+    --secondary-foreground: 0 0% 9.8%;
+    --muted: 336 24% 95%;
+    --muted-foreground: 340 6% 32%;
+    --accent: 334 81% 76%;
+    --accent-foreground: 0 0% 9.8%;
+    --destructive: 0 72% 46%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 9.8%;
+    --input: 0 0% 86%;
+    --ring: 0 0% 9.8%;
+    --chart-1: 334 81% 76%;
+    --chart-2: 0 0% 9.8%;
+    --chart-3: 340 30% 62%;
+    --chart-4: 336 20% 44%;
+    --chart-5: 0 0% 62%;
+    /* Sharp corners by default */
+    --radius: 0px;
+
+    --font-heading: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+    --font-body: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+    --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+    --paper: #fdf8fa;
+    --ink: #191919;
+    --pink: #f38eba;
+
+    --sidebar-background: 336 40% 97%;
+    --sidebar-foreground: 0 0% 9.8%;
+    --sidebar-primary: 334 81% 76%;
+    --sidebar-primary-foreground: 0 0% 9.8%;
+    --sidebar-accent: 336 30% 94%;
+    --sidebar-accent-foreground: 0 0% 9.8%;
+    --sidebar-border: 0 0% 9.8%;
+    --sidebar-ring: 0 0% 9.8%;
+  }
+
+  .dark {
+    --background: 0 0% 9.8%;
+    --foreground: 336 56% 98%;
+    --card: 0 0% 9.8%;
+    --card-foreground: 336 56% 98%;
+    --popover: 0 0% 9.8%;
+    --popover-foreground: 336 56% 98%;
+    --primary: 334 81% 76%;
+    --primary-foreground: 0 0% 9.8%;
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 336 56% 98%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 336 20% 72%;
+    --accent: 0 0% 15%;
+    --accent-foreground: 336 56% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 336 20% 78%;
+    --input: 0 0% 20%;
+    --ring: 336 56% 98%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: #f38eba;
+    color: #191919;
+  }
+
+  :focus-visible {
+    outline: 2px solid #191919;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+
+  body {
+    background: #ffffff;
+  }
+}

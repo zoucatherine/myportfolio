@@ -1,0 +1,333 @@
+/* Selected work — editorial project grid.
+   Behaviour follows the gallery pattern: clip-path entrance per tile with the
+   image settling out of an over-scale, image zoom + "View" cue on hover, a
+   section wash sampled from the hovered thumbnail, and a click-to-expand
+   lightbox with share + close. Restyled to this site: sharp corners, no
+   gradients, no shadows, Space Grotesk titles, monospace metadata. */
+
+.wg-section {
+  /* Rewritten on hover with the hovered thumbnail's own tone, reset on leave. */
+  --wg-bg: #fdf8fa;
+  --wg-ink: #191919;
+  --wg-muted: rgba(25, 25, 25, 0.74);
+  --wg-soft: rgba(25, 25, 25, 0.62);
+  background: var(--wg-bg);
+  transition: background-color 0.6s ease;
+}
+
+/* Set when the cream reads better than the ink on the current wash. */
+.wg-section.wg-on-dark {
+  --wg-ink: #fdf8fa;
+  --wg-muted: rgba(253, 248, 250, 0.88);
+  --wg-soft: rgba(253, 248, 250, 0.8);
+}
+
+.wg-label {
+  color: var(--wg-soft);
+  transition: color 0.5s ease;
+}
+
+.wg-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  column-gap: clamp(20px, 2.4vw, 34px);
+  row-gap: clamp(36px, 4.4vw, 64px);
+}
+
+@media (min-width: 768px) {
+  .wg-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.wg-item {
+  display: flex;
+  flex-direction: column;
+  /* Entrance: mask wipes up from the tile's bottom edge while the image inside
+     settles down out of a slight over-scale. */
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1s cubic-bezier(0.5, 0, 0.2, 1);
+  transition-delay: calc(var(--wg-i, 0) * 110ms);
+}
+
+.wg-item.wg-in {
+  clip-path: inset(0 0 0 0);
+}
+
+.wg-media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--wg-ar, 4 / 3);
+  overflow: hidden;
+  background: #efe4e9;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+}
+
+.wg-media .wg-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.wg-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transform: scale(1.13);
+  transition: transform 1.6s cubic-bezier(0.22, 0.68, 0.28, 1);
+}
+
+.wg-item.wg-in .wg-media img {
+  transform: scale(1.01);
+  transition: transform 1.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.wg-item:hover .wg-media img,
+.wg-media:focus-visible img {
+  transform: scale(1.06);
+}
+
+/* Solid cue block instead of a gradient scrim. */
+.wg-cue {
+  position: absolute;
+  z-index: 3;
+  left: 0;
+  bottom: 0;
+  background: #191919;
+  color: #fdf8fa;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 9px 14px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.22, 0.68, 0.28, 1);
+  pointer-events: none;
+}
+
+.wg-item:hover .wg-cue,
+.wg-media:focus-visible .wg-cue {
+  opacity: 1;
+  transform: none;
+}
+
+.wg-details {
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.wg-meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.wg-counter {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--wg-ink);
+  transition: color 0.5s ease;
+}
+
+.wg-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--wg-ink);
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 2px;
+  transition: color 0.5s ease, border-color 0.2s ease;
+}
+
+.wg-link:hover {
+  border-color: #f38eba;
+  border-bottom-width: 2px;
+  padding-bottom: 1px;
+}
+
+.wg-link svg {
+  width: 11px;
+  height: 11px;
+}
+
+.wg-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1.7vw, 1.5rem);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--wg-ink);
+  text-wrap: pretty;
+  transition: color 0.5s ease;
+}
+
+.wg-desc {
+  margin: 0;
+  max-width: 44ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--wg-muted);
+  text-wrap: pretty;
+  transition: color 0.5s ease;
+}
+
+.wg-tech {
+  margin: 2px 0 0;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--wg-soft);
+  transition: color 0.5s ease;
+}
+
+/* --- Click-to-expand lightbox ----------------------------------------- */
+
+.wg-light {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(16px, 3vw, 32px);
+  background: #191919;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s ease, background-color 0.5s ease,
+    visibility 0s linear 0.4s;
+}
+
+.wg-light.wg-open {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.4s ease, background-color 0.5s ease, visibility 0s;
+}
+
+.wg-light:focus {
+  outline: none;
+}
+
+.wg-light-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-width: min(1100px, 92vw);
+}
+
+.wg-light-inner .wg-light-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  transform: scale(0.96);
+  opacity: 0;
+  transition: transform 0.45s cubic-bezier(0.22, 0.68, 0.28, 1), opacity 0.45s ease;
+}
+
+.wg-light.wg-open .wg-light-img {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.wg-light-inner img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.wg-light-cap {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #191919;
+  text-align: center;
+  transition: color 0.4s ease;
+}
+
+.wg-light.wg-fg-light .wg-light-cap {
+  color: #fdf8fa;
+}
+
+/* Pinned to the overlay's own corner so the controls never drift off-screen. */
+.wg-light-actions {
+  position: fixed;
+  top: clamp(16px, 3vw, 28px);
+  right: clamp(16px, 3vw, 28px);
+  z-index: 10;
+  display: flex;
+  gap: 8px;
+}
+
+.wg-light-btn {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(253, 248, 250, 0.4);
+  background: transparent;
+  color: #fdf8fa;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.wg-light-btn:hover {
+  background: #f38eba;
+  border-color: #f38eba;
+  color: #191919;
+}
+
+.wg-light-btn:focus-visible {
+  outline: 2px solid #fdf8fa;
+  outline-offset: 2px;
+}
+
+.wg-light-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wg-item,
+  .wg-media img,
+  .wg-light,
+  .wg-light-inner .wg-light-img {
+    transition: none;
+  }
+
+  .wg-item {
+    clip-path: none;
+  }
+
+  .wg-media img,
+  .wg-item.wg-in .wg-media img {
+    transform: none;
+  }
+
+  .wg-light-inner .wg-light-img {
+    transform: none;
+    opacity: 1;
+  }
+}
