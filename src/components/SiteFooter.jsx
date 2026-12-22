@@ -4,7 +4,7 @@ const links = [
   { label: "GitHub", href: site.github, external: true },
   { label: "LinkedIn", href: site.linkedin, external: true },
   { label: "Email", href: `mailto:${site.email}` },
-  { label: "Resume", href: "resume.html", internal: true },
+  { label: "Resume", href: "Catherine_Zou_Resume.pdf", internal: true },
 ];
 
 export default function SiteFooter() {

@@ -27,7 +27,7 @@ export default function SiteHeader() {
             </a>
           ))}
           <a
-            href="resume.html"
+            href="Catherine_Zou_Resume.pdf"
             className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#191919]/75 underline-offset-4 transition-colors hover:text-[#191919] hover:underline hover:decoration-[#F38EBA] hover:decoration-2"
           >
             Resume
