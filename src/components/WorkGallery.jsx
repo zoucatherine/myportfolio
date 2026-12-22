@@ -217,22 +217,24 @@ export default function WorkGallery() {
       ref={sectionRef}
       id="work"
       aria-labelledby="work-heading"
-      className="wg-section scroll-mt-20 py-16 md:py-24"
+      className="wg-section scroll-mt-20 py-10 md:py-16"
     >
       <div className="mx-auto w-full max-w-[1280px] px-6 md:px-10">
         <div className="flex items-baseline justify-between gap-6 border-t border-[#191919]/15 pt-4">
           <h2
             id="work-heading"
-            className="font-mono text-[11px] uppercase tracking-[0.18em] text-[#191919] wg-label"
+            className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#191919] wg-label"
           >
             02 — Selected Work
           </h2>
-          <span className="wg-label font-mono text-[10px] uppercase tracking-[0.18em]">
+          <span className="wg-label font-mono text-[11px] uppercase tracking-[0.12em]">
             {projects.length} Projects
           </span>
         </div>
 
-        <div className="wg-grid mt-10 md:mt-14" onMouseLeave={handleLeave}>
+        <p className="mt-4 text-sm text-[#191919]/80">Project details and technology stacks are awaiting confirmation.</p>
+
+        <div className="wg-grid mt-7 md:mt-9" onMouseLeave={handleLeave}>
           {projects.map((project, index) => (
             <article
               key={project.id}
@@ -277,7 +279,7 @@ export default function WorkGallery() {
                 </div>
                 <h3 className="wg-title">{project.name}</h3>
                 <p className="wg-desc">{project.description}</p>
-                <p className="wg-tech">{project.tech.join(" / ")}</p>
+                <p className="wg-tech">Stack to confirm: {project.tech.join(" / ")}</p>
               </div>
             </article>
           ))}

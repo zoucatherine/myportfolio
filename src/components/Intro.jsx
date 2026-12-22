@@ -19,11 +19,11 @@ export default function Intro() {
   return (
     <section
       aria-labelledby="intro-heading"
-      className="mx-auto w-full max-w-[1280px] px-6 pb-16 pt-14 md:px-10 md:pb-24 md:pt-20"
+      className="mx-auto w-full max-w-[1280px] px-6 pb-10 pt-10 md:px-10 md:pb-16 md:pt-14"
     >
-      <div className="grid grid-cols-1 gap-12 md:grid-cols-12 md:gap-8">
+      <div className="grid grid-cols-1 gap-8 md:grid-cols-12 md:gap-8">
         <div className="md:col-span-8">
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#191919]/65">
+          <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#191919]/75">
             Statistics B.S. · Computer Science Minor · UIUC
           </p>
 
@@ -34,22 +34,19 @@ export default function Intro() {
             Catherine Zou<span className="text-[#F38EBA]">.</span>
           </h1>
 
-          <p className="mt-8 max-w-[52ch] text-[1.0625rem] leading-[1.65] text-[#191919] md:text-[1.1875rem]">
-            I study statistics and computer science at the University of Illinois
-            Urbana-Champaign, working between statistical inference, machine
-            learning, and the software that makes quantitative work usable.
+          <p className="mt-6 max-w-[52ch] text-[1.0625rem] leading-[1.65] text-[#191919] md:text-[1.1875rem]">
+            I&rsquo;m a Statistics student at the University of Illinois Urbana-Champaign with minors in Computer Science & Business. I&rsquo;m interested in statistical computing, machine learning, and building practical software.
           </p>
 
           <p className="mt-4 max-w-[52ch] text-[0.9375rem] leading-[1.7] text-[#191919]/75">
-            Second-year undergraduate, currently looking for software engineering
-            internships, data science internships, and research positions.
+            I&rsquo;m seeking software engineering, data science, and research opportunities.
           </p>
 
-          <ul className="mt-10 flex flex-wrap gap-x-7 gap-y-3">
+          <ul className="mt-7 flex flex-wrap gap-x-7 gap-y-3">
             {footnotes.map((item, index) => {
               const content = (
                 <>
-                  <span aria-hidden="true" className="text-[#191919]/45">
+                  <span aria-hidden="true" className="text-[#191919]/75">
                     [{String(index + 1).padStart(2, "0")}]
                   </span>
                   <span className="border-b border-[#191919]/30 pb-0.5 transition-colors group-hover:border-[#F38EBA] group-hover:text-[#191919]">
@@ -58,7 +55,7 @@ export default function Intro() {
                 </>
               );
               const className =
-                "group inline-flex items-baseline gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-[#191919]/80 transition-colors";
+                "group inline-flex items-baseline gap-2 font-mono text-[11px] uppercase tracking-[0.12em] text-[#191919]/80 transition-colors";
 
               return (
                 <li key={item.label}>
@@ -88,9 +85,9 @@ export default function Intro() {
             {status.map((item) => (
               <div
                 key={item.label}
-                className="flex items-baseline justify-between gap-5 border-b border-[#191919]/15 py-3"
+                className="flex items-baseline justify-between gap-5 border-b border-[#191919]/15 py-2"
               >
-                <dt className="font-mono text-[9px] uppercase tracking-[0.18em] text-[#191919]/60">
+                <dt className="font-mono text-[11px] uppercase tracking-[0.12em] text-[#191919]/75">
                   {item.label}
                 </dt>
                 <dd className="max-w-[62%] text-right text-[13px] leading-[1.45] text-[#191919]">

@@ -15,7 +15,7 @@ Use `npm run build` to create the `dist` folder and `npm run preview` to preview
 
 ## Content
 
-Edit `src/lib/portfolio.js` for project, experience, coursework, and contact details. The supplied data contains placeholder experience entries and links; verify them before publishing. Project artwork is in `src/assets/projects`. Replace `public/resume.html` with a real resume page or file and update the resume links in the components.
+Edit `src/lib/portfolio.js` for project, experience, coursework, and contact details. Experience dates and descriptions, the Kumon title, project details and stacks, coursework, contact details, and external links need confirmation before publishing. Project artwork is in `src/assets/projects`. Replace `public/resume.html` with a real resume page or file and update the resume links in the components.
 
 ## Deploy
 

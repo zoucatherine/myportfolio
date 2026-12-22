@@ -11,7 +11,7 @@ import studyboardImage from "../assets/projects/studyboard.png";
 export const site = {
   name: "Catherine Zou",
   school: "University of Illinois Urbana-Champaign",
-  degree: "B.S. Statistics · Minor in Computer Science",
+  degree: "B.S. Statistics · Minors in Computer Science & Business",
   year: "Second year",
   location: "Urbana-Champaign, Illinois",
   seeking: "Software engineering · Data science · Research",
@@ -34,7 +34,8 @@ export const projects = [
     tech: ["Python", "Flask", "React", "PostgreSQL"],
     image: praxisImage,
     alt: "Dithered pink and near-black artwork of overlapping terminal windows and a grid of code blocks",
-    href: "https://github.com/catherinezou/praxis",
+    // Repository URL and technology stack need confirmation.
+    href: null,
   },
   {
     id: "applylens",
@@ -46,7 +47,8 @@ export const projects = [
     tech: ["React", "TypeScript", "SQL", "D3"],
     image: applylensImage,
     alt: "Dithered pink and near-black artwork of an enlarged bar chart and scatter plot over a data table",
-    href: "https://github.com/catherinezou/applylens",
+    // Repository URL and technology stack need confirmation.
+    href: null,
   },
   {
     id: "studyboard",
@@ -58,59 +60,56 @@ export const projects = [
     tech: ["Next.js", "TypeScript", "Postgres", "Tailwind"],
     image: studyboardImage,
     alt: "Dithered pink and near-black artwork of stacked cards crossed by a single rising curve",
-    href: "https://github.com/catherinezou/studyboard",
+    // Repository URL and technology stack need confirmation.
+    href: null,
   },
 ];
 
-// Placeholder entries — swap in your own roles, organizations and dates.
+// Dates and descriptions need confirmation. Kumon's title was not available in the supplied files.
 export const experience = [
   {
-    period: "2026 — Present",
-    role: "Course Assistant, STAT 400",
-    org: "Department of Statistics, UIUC",
+    period: "Aug 2026 — Present",
+    role: "AI/ML Software Developer Intern",
+    org: "ATLAS, University of Illinois",
     detail:
-      "Office hours and review sessions for probability and statistics coursework; grading problem sets and exam problems.",
+      "Evaluated knowledge base and RAG approaches, developed a document processing pipeline, and supported Docker-based deployment of an LLM chatbot.",
   },
   {
-    period: "2025 — Present",
-    role: "Undergraduate Research Assistant",
-    org: "Statistical learning research group, UIUC",
+    period: "Nov 2025 — Aug 2026",
+    role: "AI Data Annotator",
+    org: "Handshake",
     detail:
-      "Simulation studies and data preparation for ongoing work in statistical machine learning.",
+      "Contributed to AI data annotation and quality review workflows.",
   },
   {
-    period: "2025",
-    role: "Technology Chair",
-    org: "Undergraduate statistics organization, UIUC",
+    period: "Aug 2026 — Present",
+    role: "Vice President of Internal Affairs",
+    org: "Illinois Art and Business Collective",
     detail:
-      "Maintains the group's site and tooling and organizes technical workshops for members.",
+      "Coordinate internal operations, organize general body meetings, track project progress, and maintain the organization's website.",
+  },
+  {
+    period: "First Half 2025",
+    role: "Mathematics & English Instructor",
+    org: "Kumon",
+    detail:
+      "Supported students in mathematics through individualized instruction and academic practice.",
   },
 ];
-
+// Suggested coursework; confirm completion before publishing.
 export const coursework = [
-  "Probability & Statistics",
-  "Data Structures",
-  "Linear Algebra",
-  "Data Science",
+  "STAT 107",
+  "STAT 400",
+  "STAT 410",
+  "CS 225",
+  "MATH 257",
 ];
 
-export const tools = [
-  "Python",
-  "R",
-  "Java",
-  "SQL",
-  "JavaScript",
-  "React",
-  "pandas",
-  "scikit-learn",
-  "Git",
-  "LaTeX",
-];
 
 export const interests = [
   "Statistical Machine Learning",
   "Bayesian Inference",
   "Computational Statistics",
-  "Applied Statistics",
-  "Artificial Intelligence",
+  "Causal Inference",
+  "Optimization & Stochastic Modeling",
 ];
